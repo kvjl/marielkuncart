@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Side-by-side layouts need a screen that is clearly wider than it is tall. */
+@custom-variant wide (@media (min-width: 48rem) and (min-aspect-ratio: 5/4));
+
+/* Colors sampled from the paintings. */
+@theme {
+  --color-ultramarine: #0e3692;
+  --color-night: #0f1551;
+  --color-aqua: #a3cacd;
+  --color-coral: #f55d72;
+  --color-ice: #cfe0fb;
+  --color-plum: #27133b;
+  --color-ground: #3e313e;
+  --color-hem: #4f5996;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-rosario), "Trebuchet MS", sans-serif;
+  --font-display: var(--font-sansita), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ultramarine);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Homepage: the blue painting fills the right side, its blues fill the rest. */
+.hero {
+  background:
+    linear-gradient(to right, rgb(15 21 81 / 0.45), transparent 60%),
+    linear-gradient(#2a63e0, #0d41c0 50%, #0e3692 95%);
+}
+
+.hero-name {
+  font-size: 25vw;
+}
+
+@media (min-width: 48rem) and (min-aspect-ratio: 5/4) {
+  .hero-name {
+    /* Fits the space the painting leaves, which is 4/5 of the screen height wide. */
+    font-size: min(calc((100vw - 80svh - 5rem) / 3.35), 30svh);
+  }
+
+  .hero-painting {
+    mask-image: linear-gradient(to right, transparent, #000 14%);
+  }
+}
+
+@media not all and (min-width: 48rem) and (min-aspect-ratio: 5/4) {
+  .hero {
+    background: linear-gradient(#0a3cb8 125vw, #0e3692);
+  }
+
+  .hero-painting {
+    mask-image: linear-gradient(to top, transparent, #000 14%);
+  }
+}
+
+/* Softens a painting's edges so its background blends into the page. */
+@utility feathered {
+  mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 5%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+/* The sky above the dancers, matched to the top edge of the painting. */
+.sky {
+  background:
+    linear-gradient(var(--color-ultramarine), rgb(14 54 146 / 0) 75%),
+    linear-gradient(to right, #411c4d, #5b3967 50%, #3a1646);
+}
+
+/* A paper bird leaves when a contact message is sent. */
+@keyframes bird-away {
+  from {
+    transform: translate(0, 0) rotate(20deg) scale(0.6);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(35vw, -90vh) rotate(50deg) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.bird-away {
+  animation: bird-away 2.4s cubic-bezier(0.5, 0, 0.7, 0.6) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird-away {
+    display: none;
+  }
 }
