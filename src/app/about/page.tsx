@@ -7,13 +7,13 @@ export default function AboutPage() {
       {/* On wide screens the text sits on the painting's sky and sea. */}
       <div className="bg-aqua wide:bg-transparent text-night px-6 md:px-10 pt-32 pb-12 wide:absolute wide:z-10 wide:top-0 wide:right-0 wide:w-1/2 wide:h-[calc(50vw*1.2507*0.555)] wide:p-10 wide:flex wide:flex-col wide:justify-end">
         <h1 className="font-display text-[19vw] wide:text-[8vw] leading-[0.85]">
-          Born in
+          Bolivian
           <br />
-          Salta
+          artist
         </h1>
         <p className="mt-6 text-xl wide:text-[1.45vw] leading-relaxed max-w-[34em]">
-          Mariel Kúncar was born in Salta, Argentina, in 1967. She pursued her
-          studies in Fine Arts at both the{" "}
+          Mariel Kuncar is a Bolivian artist. Born in 1967 in Salta, Argentina,
+          she studied Fine Arts at both the{" "}
           <span lang="es" className="italic">
             Universidad Nacional de La Plata
           </span>{" "}
@@ -34,7 +34,7 @@ export default function AboutPage() {
       />
       <div className="px-6 md:px-10 pt-12 pb-44 md:pb-56 wide:absolute wide:z-10 wide:right-0 wide:top-[calc(50vw*1.2507*0.555)] wide:w-1/2 wide:p-10">
         <p className="text-xl wide:text-[1.45vw] leading-relaxed max-w-[34em]">
-          With a creative career spanning more than two decades, Kúncar explores
+          With a creative career spanning more than two decades, Kuncar explores
           a wide range of media, including painting, installations, sculpture,
           illustration, and photography. Her work reflects a rich fusion of
           cultural influences and a dynamic visual language that has been

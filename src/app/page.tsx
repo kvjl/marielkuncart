@@ -26,10 +26,10 @@ export default function Home() {
           <h1 className="hero-name font-display leading-[0.82] -ml-[0.04em]">
             Mariel
             <br />
-            Kúncar
+            Kuncar
           </h1>
           <p className="mt-10 text-xl leading-relaxed">
-            Artist born in Salta, Argentina.
+            Bolivian artist.
             <br />
             <Link
               href="/about"

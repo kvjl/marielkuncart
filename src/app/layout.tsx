@@ -16,8 +16,8 @@ const rosario = Rosario({
 });
 
 export const metadata: Metadata = {
-  title: "Mariel Kúncar",
-  description: "Portfolio of artist Mariel Kúncar",
+  title: "Mariel Kuncar",
+  description: "Portfolio of Bolivian artist Mariel Kuncar",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

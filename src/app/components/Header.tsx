@@ -24,7 +24,7 @@ export function Header() {
         <span />
       ) : (
         <Link href="/" className="font-display text-2xl py-1">
-          Mariel Kúncar
+          Mariel Kuncar
         </Link>
       )}
       <nav aria-label="Main">
