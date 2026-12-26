@@ -90,7 +90,7 @@ export function Footer() {
     <footer className="relative z-10 -mt-[max(8rem,12vw)] pointer-events-none">
       <Hem />
       <div className="bg-hem -mt-px px-6 md:px-10 pb-10 pt-4 flex flex-wrap items-baseline justify-between gap-4 pointer-events-auto">
-        <p>© {new Date().getFullYear()} Mariel Kúncar</p>
+        <p>© {new Date().getFullYear()} Mariel Kuncar</p>
         <Link href="/contact" className="underline underline-offset-4">
           Write to Mariel
         </Link>
